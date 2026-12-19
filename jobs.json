@@ -1,0 +1,197 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 155784578471,
+      "run_id": 50488099738,
+      "workflow_name": "COmpendium of RElations: MEC30",
+      "head_branch": "v0",
+      "run_url": "https://api.github.com/repos/FeedMapping/feed/actions/runs/50488099738",
+      "run_attempt": 1,
+      "node_id": "CR_kwDONCKRNc8AAAAkRXwFpw",
+      "head_sha": "cdfeeb2049d07b3cd48153217651b903024786fa",
+      "url": "https://api.github.com/repos/FeedMapping/feed/actions/jobs/155784578471",
+      "html_url": "https://github.com/FeedMapping/feed/actions/runs/50488099738/job/155784578471",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-19T12:35:56Z",
+      "started_at": "2026-12-19T12:36:17Z",
+      "completed_at": "2026-12-19T12:37:06Z",
+      "name": "lexering (ubuntu-latest, 1)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-19T12:36:17Z",
+          "completed_at": "2026-12-19T12:36:38Z"
+        },
+        {
+          "name": "📥 Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-19T12:36:38Z",
+          "completed_at": "2026-12-19T12:36:39Z"
+        },
+        {
+          "name": "⚙️ Build Maps",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-19T12:36:39Z",
+          "completed_at": "2026-12-19T12:37:04Z"
+        },
+        {
+          "name": "🪂 Feed Mapping",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-19T12:37:04Z",
+          "completed_at": "2026-12-19T12:37:04Z"
+        },
+        {
+          "name": "🏃‍♂️ Lexering Runner",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-19T12:37:04Z",
+          "completed_at": "2026-12-19T12:37:04Z"
+        },
+        {
+          "name": "📋 Generate Outputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-19T12:37:04Z",
+          "completed_at": "2026-12-19T12:37:04Z"
+        },
+        {
+          "name": "Post ⚙️ Build Maps",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-19T12:37:04Z",
+          "completed_at": "2026-12-19T12:37:04Z"
+        },
+        {
+          "name": "Post 📥 Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-19T12:37:04Z",
+          "completed_at": "2026-12-19T12:37:04Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-19T12:37:04Z",
+          "completed_at": "2026-12-19T12:37:04Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/FeedMapping/feed/check-runs/155784578471",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000002229,
+      "runner_name": "GitHub Actions 1000002229",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 155784578912,
+      "run_id": 50488099738,
+      "workflow_name": "COmpendium of RElations: MEC30",
+      "head_branch": "v0",
+      "run_url": "https://api.github.com/repos/FeedMapping/feed/actions/runs/50488099738",
+      "run_attempt": 1,
+      "node_id": "CR_kwDONCKRNc8AAAAkRXwHYA",
+      "head_sha": "cdfeeb2049d07b3cd48153217651b903024786fa",
+      "url": "https://api.github.com/repos/FeedMapping/feed/actions/jobs/155784578912",
+      "html_url": "https://github.com/FeedMapping/feed/actions/runs/50488099738/job/155784578912",
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-19T12:35:56Z",
+      "started_at": "2026-12-19T12:37:08Z",
+      "completed_at": null,
+      "name": "lexering (macos-15-intel, 2)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-19T12:37:09Z",
+          "completed_at": "2026-12-19T12:38:08Z"
+        },
+        {
+          "name": "📥 Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-19T12:38:08Z",
+          "completed_at": "2026-12-19T12:38:14Z"
+        },
+        {
+          "name": "⚙️ Build Maps",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 3,
+          "started_at": "2026-12-19T12:38:14Z",
+          "completed_at": null
+        },
+        {
+          "name": "🪂 Feed Mapping",
+          "status": "pending",
+          "conclusion": null,
+          "number": 4,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "🏃‍♂️ Lexering Runner",
+          "status": "pending",
+          "conclusion": null,
+          "number": 5,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "📋 Generate Outputs",
+          "status": "pending",
+          "conclusion": null,
+          "number": 6,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post ⚙️ Build Maps",
+          "status": "pending",
+          "conclusion": null,
+          "number": 11,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post 📥 Checkout",
+          "status": "pending",
+          "conclusion": null,
+          "number": 12,
+          "started_at": null,
+          "completed_at": null
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/FeedMapping/feed/check-runs/155784578912",
+      "labels": [
+        "macos-15-intel"
+      ],
+      "runner_id": 1000002230,
+      "runner_name": "GitHub Actions 1000002230",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
