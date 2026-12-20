@@ -122,22 +122,45 @@ echo 'TARGET_REPOSITORY='${TARGET_REPOSITORY} >> ${GITHUB_ENV}
 TARGET_REPO="https://${GITHUB_ACTOR}:${GH_TOKEN}@github.com/${TARGET_REPOSITORY}.git"
 REMOTE_REPO="https://${GITHUB_ACTOR}:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
-API_URL="https://api.github.com/users/eq19/events/public"
-#COMMIT=$(curl -s "$API_URL" | jq ".[0].payload.commits[0].message")
+COMMIT=""
+FALLBACK_COMMIT=""
 
-COMMIT="$(
-  curl -fsS "$API_URL" |
-    jq -r '[
-      .[]?
-      | select(.type == "PushEvent")
-      | .payload.commits[0].message?
-      | select(type == "string" and length > 0)
-    ] | first // "" | split("\n")[0]'
-)" || COMMIT=""
+while IFS=$'\t' read -r repo before head; do
+  compare_json=$(curl -fsSL \
+    -H "Authorization: Bearer $GH_TOKEN" \
+    -H "Accept: application/vnd.github+json" \
+    "https://api.github.com/repos/$repo/compare/$before...$head") || continue
 
-[[ "$COMMIT" == "null" ]] && COMMIT=""
-LATEST_COMMIT="${COMMIT:-update by workspace}"
-printf 'LATEST_COMMIT=%s\n' "$LATEST_COMMIT" >> "$GITHUB_ENV"
+  # Remember the first title, even if it matches an excluded word.
+  if [[ -z "$FALLBACK_COMMIT" ]]; then
+    FALLBACK_COMMIT=$(jq -r \
+      '.commits[0]?.commit.message // empty | split("\n")[0]' \
+      <<< "$compare_json" 2>/dev/null)
+  fi
+
+  # Prefer a title that doesn't contain any excluded word.
+  msg=$(jq -r '
+    .commits[]?
+    | .commit.message
+    | split("\n")[0]
+    | select(test("update|workflows|pages-build"; "i") | not)
+  ' <<< "$compare_json" 2>/dev/null | head -n 1)
+
+  if [[ -n "$msg" ]]; then
+    COMMIT="$msg"
+    break
+  fi
+done < <(
+  curl -fsSL \
+    -H "Authorization: Bearer $GH_TOKEN" \
+    -H "Accept: application/vnd.github+json" \
+    "https://api.github.com/users/eq19/events/public" |
+  jq -r '.[] | select(.type == "PushEvent") |
+    [.repo.name, .payload.before, .payload.head] | @tsv'
+)
+
+COMMIT="${COMMIT:-${FALLBACK_COMMIT:-update by workspace}}"
+printf 'LATEST_COMMIT=%s\n' "$COMMIT" >> "$GITHUB_ENV"
 
 if [[ "${JOBS_ID}" == "1" ]]; then
 
